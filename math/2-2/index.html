@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="ko"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>곱셈 배열판 · 2학년 2학기 수학</title><meta name="description" content="2학년 2학기 수학 · 곱셈구구 · 한 줄의 단추 수와 줄 수를 정하고 배열을 돌려 보세요.">
+<meta name="theme-color" content="#ffffff"><link rel="icon" href="data:,">
+<style>*{box-sizing:border-box} :root{--ink:#17273f;--blue:#2864e8;--muted:#5a6982;--line:#e3e9f0;--tint:#edf4ff;color:var(--ink);font-family:Pretendard,"Noto Sans KR","Apple SD Gothic Neo","Malgun Gothic",sans-serif;letter-spacing:-.025em;font-synthesis:none}
+html{scrollbar-gutter:stable} body{margin:0;background:#fafbfd} button,select,a{font:inherit;letter-spacing:inherit;cursor:pointer;-webkit-tap-highlight-color:transparent;color:inherit;text-decoration:none}
+button,select{background:white;border:1px solid var(--line);border-radius:11px;padding:0 15px;min-height:43px;display:inline-flex;align-items:center;justify-content:center;gap:8px;line-height:1.3;font-size:1rem;font-weight:600}
+button:not(:disabled):hover,select:hover{background:#f2f6ff;border-color:#c9d6f0}button:disabled{opacity:.42;cursor:default}button:active:not(:disabled){transform:translateY(1px)}
+button.on,button.on:hover,.primary,.primary:hover{background:var(--blue)!important;color:white;border-color:var(--blue)!important}
+:focus-visible{outline:3px solid #285cdc;outline-offset:3px}svg{display:block;flex:none}svg text{font-family:inherit;letter-spacing:0}h1,h2,h3,p{margin:0}h1,h2,h3{letter-spacing:-.045em;line-height:1.35}p{line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}.wrap{width:min(1184px,91%);margin:auto}
+header{background:#fff;border-bottom:1px solid var(--line)}#head,.row,nav,.brand,.bar,.toolHead,.tabs,.fav,.gradeLine,.result,.ctrlRow,.step,.toolActions{display:flex;align-items:center}
+#head{height:76px;gap:56px}.brand{font-size:1.47rem;letter-spacing:-.055em;font-weight:900;gap:10px;white-space:nowrap}.logo{width:38px}
+nav{height:100%;gap:29px}nav button,.flat{background:none;padding:0;border:none;border-radius:0;min-height:38px;color:#52617a}
+nav button{height:100%;position:relative;font-weight:650;font-size:1.04rem;gap:8px}
+nav button.sel,nav button:hover,.flat:hover{color:var(--blue);background:none!important}nav button.sel:after{content:"";position:absolute;left:0;right:0;bottom:-1px;background:var(--blue);height:3px;border-radius:3px}
+.guideBtn{margin-left:auto;font-size:.94rem;color:#334562;border-color:#dce3ef;white-space:nowrap;padding:0 16px}
+main{padding:26px 0 60px}.banner{position:relative;overflow:hidden;isolation:isolate;display:flex;align-items:center;background-color:#e4f0ff;background-image:linear-gradient(90deg,#e2efff 0%,#e5f1ffdd 29%,transparent 67%),linear-gradient(90deg,#ffffff79 1px,transparent 1px),linear-gradient(#ffffff79 1px,transparent 1px);background-size:auto,32px 32px,32px 32px;min-height:clamp(166px,15vw,199px);border-radius:24px;padding:30px 4.6%}
+.banner h1{font-size:clamp(2rem,3.2vw,2.8rem);font-weight:900;letter-spacing:-.062em;position:relative}
+.banner h1 span{color:#245fde;position:relative;white-space:nowrap}.swoosh{position:absolute;left:-4%;width:113%;bottom:-6px;z-index:-1}
+.banner p{font-size:clamp(1rem,1.42vw,1.14rem);margin-top:13px;color:#475d7b;font-weight:500;letter-spacing:-.035em}.heroArt{position:absolute;right:1.2%;bottom:0;width:47%;height:100%;z-index:-1}
+.bar{justify-content:space-between;gap:12px;margin:31px 0 21px}.tabs{gap:8px}.tabs button{min-height:43px;min-width:74px;padding:0 19px;border-radius:24px;color:#53617a;background:#fff;border-color:#dde4ee}
+.pick{position:relative;background:#fff;border-radius:11px}.pick select{appearance:none;padding-right:42px;font-size:.94rem;position:relative;z-index:1;background:none}.pick svg{position:absolute;right:13px;top:50%;transform:translateY(-50%);z-index:2;pointer-events:none}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:23px 22px}.tile{border-radius:20px;position:relative;background:white;box-shadow:0 3px 6px #202b4a05,0 1px 2px #24375905;border:1px solid #e4e9f1;transition:transform .2s,box-shadow .2s}
+.tile>a{display:block;overflow:hidden;border-radius:inherit}.tile:hover{transform:translateY(-3px);box-shadow:0 9px 22px #22345610}
+.picture{height:clamp(145px,13.2vw,178px);display:flex;align-items:center;justify-content:center;position:relative}
+.thumb{width:100%;height:96%;margin-top:3%;transition:transform .22s}.tile a:hover .thumb{transform:scale(1.045)}
+.fav{width:38px;height:38px;min-height:0;border-radius:50%;padding:0;color:#536681;background:#ffffffeb;border:none}.fav[aria-pressed=true]{color:#bd7700}.fav[aria-pressed=true] svg{fill:#ffcb3d;stroke:#e9a01d}
+.tile .fav{position:absolute;right:13px;top:12px;width:34px;height:34px}.badge{display:inline-flex;align-items:center;background:#fffffff0;font-size:.815rem;color:#35465d;font-weight:700;border-radius:8px;line-height:1;padding:8px 10px}.tile .badge{position:absolute;left:14px;top:14px}
+.cardBody{padding:15px 20px 18px}.cardBody h2{font-size:1.28rem;font-weight:800;letter-spacing:-.04em}.cardBody p{font-size:.94rem;color:var(--muted);font-weight:500;margin-top:4px}
+.empty{background:#fff;grid-column:1/-1;border:1px solid var(--line);padding:56px 20px;text-align:center;border-radius:18px}.empty p{color:var(--muted);margin:10px 0 22px}.empty>svg{margin:0 auto 15px;color:#e8a424}
+dialog{border:0;border-radius:23px;width:min(540px,94vw);padding:27px 30px 32px;color:var(--ink);box-shadow:0 20px 100px #13245942;max-height:88dvh}dialog::backdrop{background:#12213e67}body:has(dialog[open]){overflow:hidden}
+dialog .row{justify-content:space-between;gap:8px}dialog h2{font-size:1.45rem}dialog h3{font-size:1.05rem;color:#215cd3;margin:22px 0 5px}dialog p{color:#425371}dialog .note{padding:14px;background:#f0f6ff;border-radius:13px;margin-top:18px}.close{width:37px;min-height:37px;padding:0}
+#toast{position:fixed;bottom:22px;left:50%;transform:translate(-50%,8px);color:white;background:#182b48;border-radius:14px;padding:12px 22px;opacity:0;transition:opacity .2s,transform .2s;pointer-events:none;white-space:nowrap;z-index:5}#toast.show{opacity:1;transform:translate(-50%,0)}
+.toolHead{justify-content:space-between;gap:10px;margin:0 0 20px}.toolHead h1{font-size:1.95rem}.gradeLine{gap:9px;margin-bottom:7px;font-size:.94rem;font-weight:550;color:#526178}.gradeLine .badge{background:#e5efff;color:#2053bc}.toolActions{gap:9px}.toolActions .fav{border:1px solid var(--line);border-radius:11px;width:44px;height:43px}
+.lab{display:grid;grid-template-columns:minmax(0,1fr) 318px;align-items:start;gap:20px}
+.board,aside,.taskBox{border-radius:21px;border:1px solid var(--line);overflow:hidden;background:#fff}.board{background:linear-gradient(#ffffff66,#ffffff66),var(--scene);position:relative}
+.board .hint{padding:20px 14px 0;text-align:center;font-size:1.09rem;font-weight:600;color:#2c4263}
+.stage{margin:auto;display:flex;align-items:center;justify-content:center;padding:4px 8px 10px;min-height:300px}
+.stage svg{width:100%;max-height:clamp(320px,54vh,660px);user-select:none;-webkit-user-select:none;overflow:visible;touch-action:pan-y}
+[data-drag],[data-cell]{cursor:pointer;touch-action:none}[data-drag]:active{cursor:grabbing}.result{min-height:92px;background:#fff;gap:12px;justify-content:center;flex-wrap:wrap;padding:18px;border-top:1px solid var(--line)}
+.answer{display:flex;align-items:center;justify-content:center;gap:11px;font-size:clamp(1.18rem,2vw,1.7rem);font-weight:750;line-height:1.4;flex-wrap:wrap;text-align:center;word-break:keep-all}
+.answer b{color:#225ee6}.answer .small{font-size:1rem;color:var(--muted);font-weight:550}.frac{display:inline-grid;grid-template-rows:1fr 1fr;vertical-align:middle;min-width:1.14em;line-height:1.16;text-align:center;margin:0 .14em}.frac span:first-child{border-bottom:.085em solid}
+aside{padding:22px}.ctrlRow{justify-content:space-between;gap:6px;margin-top:17px;font-weight:600;flex-wrap:wrap}.ctrlRow:first-child{margin-top:0}.step{border:1px solid #d6dfed;border-radius:12px;overflow:hidden}.step button{border:0;padding:0;min-width:42px;min-height:43px;font-size:1.32rem;color:#255fdd;border-radius:0;background:#f4f8ff}.step output{min-width:56px;text-align:center;padding:4px;font-size:1.1rem;font-weight:700}
+.choice{display:flex;gap:7px;width:100%;margin-top:5px}.choice button{flex:1;padding:0 6px;min-height:44px}.full{width:100%;margin-top:13px}.ctrlRow+.full{margin-top:19px}.explain{font-size:.94rem;color:var(--muted);margin-top:17px}.divider{height:1px;background:var(--line);margin:20px 0 16px}.toggle{background:#ecf3ff;color:#2359c8;border-color:#d6e6ff;margin:0}
+.taskBox{background:#fff;padding:19px 22px;margin-top:17px}.taskBox strong{font-size:1rem;color:#235adc;display:flex;align-items:center;gap:7px;margin-bottom:8px}.taskBox p{font-weight:550;font-size:1.04rem}.taskBox .flat{margin:10px 0 -5px;font-size:.94rem;text-decoration:underline;text-underline-offset:4px}.info{display:flex;align-items:center;gap:12px}.back{font-weight:650;min-height:40px}
+body.focus header{display:none}body.focus main{width:95%;padding:15px 0}body.focus .stage svg{max-height:calc(100dvh - 275px)}
+@media(max-width:1060px){.grid{gap:18px}.tile .badge{left:10px;top:11px;font-size:.77rem;padding:7px 8px}.tile .fav{right:9px;top:9px;width:31px;height:31px}.cardBody{padding:14px 16px}.cardBody h2{font-size:1.16rem}.cardBody p{font-size:.86rem}.wrap{width:94%}.tabs button{padding:0 14px;min-width:66px}.lab{grid-template-columns:minmax(0,1fr) 292px;gap:14px}aside{padding:17px}.banner{padding:28px 3.5%}.heroArt{right:-1%}#head{gap:38px}}
+@media(max-width:900px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.tabs{gap:6px}.tabs button{min-width:0;padding:0 13px}.banner p{max-width:340px}.heroArt{width:51%}.toolHead h1{font-size:1.64rem}.lab{display:block}.stage{min-height:0}.stage svg{max-height:46vh}.side{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:12px;margin-top:14px}.taskBox{margin:0}.result{min-height:74px;padding:12px}.toolActions button{font-size:.9rem;padding:0 11px}}
+@media(max-width:740px){#head{height:66px;gap:23px}.brand{font-size:1.27rem;gap:6px}.logo{width:31px}nav{gap:15px}nav button,.guideBtn{font-size:.9rem}nav svg{display:none}.guideBtn{padding:0 11px;min-height:38px;gap:6px}.bar{flex-wrap:wrap;margin:20px 0 15px}.pick{margin-left:auto}.tabs{flex:1}.tabs button{font-size:.89rem;padding:0 10px;min-height:38px;white-space:nowrap}.pick select{min-height:38px;padding:0 30px 0 11px;font-size:.87rem}.pick svg{right:8px}.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:15px}.banner p{max-width:260px;font-size:.94rem}.banner h1{font-size:1.73rem}.heroArt{width:51%;right:-2%}.banner{min-height:145px;padding:20px 4%}main{padding:16px 0 40px}.picture{height:153px}.banner p{margin-top:9px}.toolHead{flex-wrap:wrap}.toolHead h1{font-size:1.5rem}.toolActions button span{display:none}.toolActions button,.toolActions .fav{width:39px;min-height:39px;height:39px}.toolActions{gap:5px}.gradeLine{font-size:.85rem}.lab .hint{font-size:1rem;padding:14px 15px 4px}.step output{min-width:48px}.stage{padding:8px 4px 15px}.result{gap:8px}.answer{gap:7px}.toolHead{margin-bottom:15px}.step button{min-width:38px}}
+@media(max-width:600px){.wrap{width:92%}#head{height:auto;display:grid;grid-template-columns:1fr auto;gap:0;padding-top:12px}.brand{font-size:1.26rem}.guideBtn{grid-column:2;grid-row:1;min-height:35px;font-size:.85rem}nav{grid-column:1/-1;grid-row:2;gap:22px;height:45px;margin-top:4px}nav svg{display:block;width:17px}nav button{font-size:.93rem;gap:5px}.banner{border-radius:18px;min-height:132px;padding:17px 5%}.banner h1{font-size:clamp(1.23rem,5.75vw,1.68rem)}.banner p{font-size:.825rem;max-width:53%;line-height:1.5}.heroArt{right:-4%;width:52%;bottom:-8%}.bar{display:grid;grid-template-columns:1fr auto;gap:10px;margin:17px 0 12px}.tabs{grid-column:1/-1;gap:4px;justify-content:space-between}.tabs button{padding:0 3px;min-height:36px;font-size:clamp(.75rem,3.42vw,.93rem);flex:1;border-radius:12px}.pick{grid-column:2}.pick select{background:none;border:none;padding:0 21px 0 5px;min-height:29px}.pick{background:none}.pick svg{right:0}.count{font-weight:650;font-size:.9rem;color:var(--muted)}.grid{gap:13px 11px}.picture{height:clamp(117px,32vw,157px)}.thumb{margin-top:14%;height:80%}.tile{border-radius:15px}.cardBody{padding:11px 12px 13px}.cardBody h2{font-size:clamp(.97rem,4.03vw,1.17rem)}.cardBody p{font-size:clamp(.76rem,3.15vw,.9rem);line-height:1.42}.tile .badge{top:8px;left:8px;font-size:.715rem;border-radius:6px;padding:6px}.tile .fav{width:29px;height:29px;top:6px;right:6px}.fav svg{width:17px}.toolHead{position:relative;display:block}.toolActions{position:absolute;right:0;bottom:-4px}.toolHead h1{font-size:clamp(1.15rem,5vw,1.42rem)}.toolActions button,.toolActions .fav{width:34px;min-height:34px;height:34px;padding:0}.toolActions svg{width:18px}.gradeLine .badge{font-size:.78rem}.side{display:block}.taskBox{margin-top:12px}.board,aside,.taskBox{border-radius:17px}.stage{padding:15px 0}.stage svg{max-height:none}.result{min-height:63px}.answer{font-size:1.16rem}.lab .hint{font-size:.95rem}.ctrlRow{margin-top:12px}.ctrlRow+.full{margin-top:12px}.divider{margin:14px 0}.explain{font-size:.9rem;margin-top:12px}dialog{padding:23px 21px}#toast{font-size:.86rem}.back{grid-column:1/-1;grid-row:2;width:max-content;margin:3px 0}.step button{min-width:46px}}
+@media(min-width:601px){.count{display:none}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+
+#worksheet{display:none}
+@media print{
+ @page{size:A4 portrait;margin:16mm 17mm}
+ body.printSheet>*:not(#worksheet){display:none!important}body.printSheet{background:#fff;color:#182b44}
+ body.printSheet #worksheet{display:block;line-height:1.65;font-size:12pt}
+ #worksheet h1{font-size:23pt;margin:2mm 0 4mm}
+ #worksheet h2{font-size:14pt;margin:6mm 0 1.5mm}
+ .sheetTop{display:flex;justify-content:space-between;align-items:center;border-bottom:2px solid #1c3962;padding-bottom:3mm;font-size:11pt}
+ .blank{margin-top:3mm;height:29mm;border:1px solid #adbbce;border-radius:3mm}
+ .tall{height:43mm}
+ .writeRow{margin-top:5mm;border-bottom:1px solid #9bb0c8;padding:2mm 0;color:#375582}
+ body:not(.printSheet) header,body:not(.printSheet) aside,body:not(.printSheet) .toolActions,body:not(.printSheet) .taskBox button{display:none}
+ body:not(.printSheet) .lab{display:block}
+}
+
+#head{gap:12px}.brand{margin-right:auto}.guideBtn{margin:0}.sharing{color:#345382;font-size:.94rem}
+#gradients{position:absolute;top:0;left:0}
+.stage svg{touch-action:pan-y}
+@media(max-width:600px){
+ #head{display:flex;height:62px;padding:0;gap:6px}
+ .brand{font-size:1.14rem;gap:5px}
+ .brand svg{width:28px}
+ .sharing{padding:0 9px;font-size:.83rem;min-height:36px}
+ .guideBtn{padding:0 9px;font-size:.84rem;min-height:36px}
+ .toolActions{gap:7px}
+ .choice button{min-width:0}
+ .ctrlRow{font-size:1rem}
+ .toolHead h1{max-width:calc(100% - 79px)}
+ .stage svg{max-height:60dvh}
+ body.focus .stage svg{max-height:65dvh}
+}
+@media(max-width:420px){.sharing span{display:none}.sharing{width:36px;padding:0}.guideBtn{gap:4px}}
+@media(max-width:330px){.guideBtn svg{display:none}.brand{font-size:1rem}.logo{width:23px}}
+@media(min-width:901px){.stage svg{max-height:clamp(335px,52vh,520px)}}
+@media(min-width:1200px){.step button{min-width:46px}.choice button{min-height:46px}}
+@media(max-width:900px) and (min-width:601px){.stage svg{max-height:420px}}
+</style></head>
+<body><div id="gradients"></div><header><div class="wrap" id="head"></div></header><main class="wrap" id="main"></main>
+<dialog id="guide" aria-labelledby="guideTitle"></dialog><div id="toast" role="status"></div>
+<script>'use strict';
+const seq=(n,fn)=>Array.from({length:n},(_,i)=>fn(i)).join('')
+const R=Math.PI/180
+const pt=(x,y,r,d)=>[x+r*Math.cos(d*R),y+r*Math.sin(d*R)]
+const circle=(x,y,r,c,a='')=>`<circle cx="${x}" cy="${y}" r="${r}" fill="${c}" ${a}/>`
+const rect=(x,y,w,h,r,c,a='')=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${r}" fill="${c}" ${a}/>`
+const line=(x,y,u,v,c,w,a='')=>`<line x1="${x}" y1="${y}" x2="${u}" y2="${v}" stroke="${c}" stroke-width="${w}" ${a}/>`
+const path=(d,c,a='')=>`<path d="${d}" fill="${c}" ${a}/>`
+const label=(x,y,t,size=18,color='#213451',a='')=>`<text text-anchor="middle" x="${x}" y="${y}" fill="${color}" font-size="${size}" font-weight="700" ${a}>${t}</text>`
+const group=(tr,inside,a='')=>`<g transform="${tr}" ${a}>${inside}</g>`
+const art=(w,h,inner,cls='')=>`<svg viewBox="0 0 ${w} ${h}" class="${cls}" aria-hidden="true" stroke-linejoin="round" stroke-linecap="round">${inner}</svg>`
+const ink='#192846', blue='#407cf7', coral='#ff705e', violet='#9364ed', teal='#18b9a1', yellow='#ffbf32'
+const colors={
+ sky:['#7dc6ff','#428cf9','#3060d6'],marine:['#64a6ff','#416bf1','#2649b3'],red:['#ff9980','#ff6259','#dd3946'],gold:['#ffe88a','#ffca39','#f39813'],mint:['#70e7ca','#23c5ae','#0e998e'],grape:['#c4a7ff','#9a78fd','#704edb'],wood:['#ffc886','#e99b57','#b7683b'],white:['#ffffff','#f7fbff','#d6deee'],pink:['#ffaccc','#ff81ad','#ec5586']}
+const fill=k=>'url(#g-'+k+')'
+const ball=(x,y,r,k)=>circle(x,y,r,'url(#b-'+k+')')
+const defs='<svg aria-hidden="true" width="0" height="0" style="position:absolute;pointer-events:none"><defs>'+Object.entries(colors).map(([k,c])=>`<linearGradient id="g-${k}" x1="0" y1="0" x2="0.35" y2="1"><stop stop-color="${c[0]}"/><stop stop-color="${c[1]}" offset=".64"/><stop stop-color="${c[2]}" offset="1"/></linearGradient><radialGradient id="b-${k}" cx=".31" cy=".21" r=".8"><stop stop-color="${c[0]}"/><stop stop-color="${c[1]}" offset=".65"/><stop stop-color="${c[2]}" offset="1"/></radialGradient>`).join('')+'</defs></svg>'
+const wedge=(x,y,r,start,angle,c,extra='')=>path(`M${x},${y} L${pt(x,y,r,start)} A${r} ${r} 0 ${angle>180?1:0} 1 ${pt(x,y,r,start+angle)} Z`,c,extra)
+const shadow=(x,y,rx,ry,op=.1)=>`<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#334579" opacity="${op}"/>`
+const logo=art(44,42,path('M2 18 L12 2 Q13 0 15 2 L24 18 Q25 20 22 20 H4 Q0 20 2 18',coral)+circle(33.3,11.5,9.3,'#ffc02e')+rect(3,23,18,17,4,'#4483ff')+path('M24 25 Q24 23 26 23 H41 Q43 23 43 25 A9.5 15 0 0 1 24 25',teal),'logo')
+
+
+const limit=(n,min,max)=>Math.min(max,Math.max(min,n))
+const fraction=(a,b)=>'<span class="frac" aria-label="'+b+'분의 '+a+'"><span>'+a+'</span><span>'+b+'</span></span>'
+const strong=x=>'<b>'+x+'</b>'
+const note=x=>'<p class="explain">'+x+'</p>'
+const button=(text,field,value,extra='',cls='')=>`<button data-control="${field}-${signFor(extra,value)}" data-field="${field}" data-value="${value}" class="${cls}" ${extra}>${text}</button>`
+const whole=(text,field,value=1)=>button(text,field,value,'','full')
+function step(title,field,n,min,max,suffix='',inc=1,mask=false){
+ const btn=(sign,dir)=>button(sign,field,n+dir*inc,'aria-label="'+title+(dir===1?' 늘리기':' 줄이기')+'" '+(dir===1?n>=max?'disabled':'':n<=min?'disabled':''))
+ return '<div class="ctrlRow">'+title+'<div class="step">'+btn('−',-1)+'<output>'+(mask?'?':n+suffix)+'</output>'+btn('+',1)+'</div></div>'
+}
+function choose(title,field,n,items){
+ return '<div class="ctrlRow">'+title+'<div class="choice">'+items.map((v,i)=>button(v,field,i,'aria-pressed="'+(n===i)+'"',n===i?'on':'')).join('')+'</div></div>'
+}
+const drag=name=>'data-drag="'+name+'"'
+const cell=(type,id)=>'data-cell="'+type+'" data-id="'+id+'"'
+const knob=(x,y,name,k='red')=>group('translate('+x+' '+y+')',circle(0,0,28,'transparent')+circle(0,0,17,'white','stroke="#ffffff" stroke-width="4"')+ball(0,0,16,k)+circle(0,0,5,'white'),drag(name))
+const makeGrid=(x,y,cols,rows,w,style)=>seq(cols*rows,i=>style(x+i%cols*w,y+Math.floor(i/cols)*w,i))
+const splits=[8,16,32,64],bases=[10,20,25,50,100]
+function signFor(extra,value){return extra.includes('늘리기')?'up':extra.includes('줄이기')?'down':value}
+
+const active={"name":"곱셈 배열판","unit":"곱셈구구","num":2,"bg":"#eee7ff","hint":"한 줄의 단추 수와 줄 수를 정하고 배열을 돌려 보세요.","task":"한 줄에 3개씩 4줄을 놓고 돌리면 무엇이 달라지나요?","real":"단추 12개를 3개씩 4줄로 놓고 종이를 옆으로 돌려 보세요.","ask":"3×4와 4×3에서 달라진 것과 같은 것은 무엇인가요?","compare":"줄을 다시 세는 방법과 배열을 돌려 곱을 확인하는 방법을 비교하세요.","i":3,"g":2,"s":2,"key":"2-2"}
+let moving=false
+function initial(){return {cols:3,rows:4}}
+
+const views=[]
+
+views[3]=({cols,rows})=>{
+ const u=Math.min(74,500/cols,340/rows),x=360-u*cols/2,y=194-u*rows/2
+ const scene=rect(x-13,y-12,cols*u+26,rows*u+27,20,'#cebfed')+rect(x-13,y-16,cols*u+26,rows*u+27,20,'white')+
+ seq(rows,j=>rect(x,y+j*u+1,cols*u,u-3,10,j%2?'#e9e3ff':'#fff1ce')+label(x-41,y+(j+.5)*u+7,j+1,20,'#4f5473')+
+ seq(cols,i=>ball(x+(i+.5)*u,y+(j+.48)*u,u*.38,j%2?'grape':'gold')))
+ return {scene,controls:step('한 줄에','cols',cols,1,9,'개')+step('줄 수','rows',rows,1,9,'줄')+whole('배열 돌리기','turn')+note('가로 한 줄에 놓인 단추 수를 먼저 읽어 보세요.'),answer:cols+' × '+rows+' = '+strong(cols*rows)+' <span class="small">('+cols+'개씩 '+rows+'줄)</span>'}
+}
+
+function change(field,v){
+ const t=state,i=active.i
+ if(field==='turn'){[t.cols,t.rows]=[t.rows,t.cols];return}
+ if(field==='tick'){if(t.m)t.h=t.h%12+1;t.m=1-t.m;return}
+ if(field==='randClock'){t.h=(t.h+Math.floor(Math.random()*11))%12+1;t.m=Math.round(Math.random());return}
+ if(field==='randLen'){t.length=2+(t.length-1+Math.floor(Math.random()*7))%8;t.start=1+Math.floor(Math.random()*3);return}
+ if(field==='randAngle'){t.angle=(Math.floor(t.angle/5)+1+Math.floor(Math.random()*35))%37*5;conceal=true;t.ticks=0;return}
+ if(field==='parts')t.bits=0
+ if(field==='paint'){const total=t.bits.toString(2).split('1').length-1
+ if(!v)t.bits=0
+ else if(v>total){for(let p=0;p<t.parts;p++)if(!(t.bits&(1<<p))){t.bits|=1<<p;break}}
+ else if(v<total)t.bits^=1<<(31-Math.clz32(t.bits))
+ return}
+ if(field==='check'){t.checked=1;conceal=false;return}
+ if(field==='clearAll'){t.marked.clear();t.checked=0;return}
+ if(field==='clearRight'){for(let j of t.marked)if(j%12>=6)t.marked.delete(j);t.auto=0;t.checked=0;return}
+ if(field==='auto'){
+   t.checked=0
+   if(v)for(let j=0;j<96;j++)if(j%12<6) t.marked.has(j)?t.marked.add(mirror(j)):t.marked.delete(mirror(j))
+ }
+ if(field==='spread')moving=!window.matchMedia('(prefers-reduced-motion: reduce)').matches
+ t[field]=v
+ if(i===0)t.left=limit(t.left,0,t.total)
+ if(i===7){t.a=Math.min(t.a,t.den);t.b=Math.min(t.b,t.op?t.a:t.den)}
+ if(i===10)t.amount=Math.min(t.amount,bases[t.base])
+}
+function touchCell(type,j,paint){
+ const s=state
+ switch(type){
+ case 'bead':s.left=limit(s.left+(j?1:-1),0,s.total);break
+ case 'hour':s.h=j;break
+ case 'slice':s.bits^=1<<j;break
+ case 'a':case 'b':change(type,s[type]===j+1?j:j+1);break
+ case 'percent':s.amount=Math.ceil((j+1)*bases[s.base]/100);break
+ case 'mirror':
+  let color=paint??!s.marked.has(j)
+  for(const k of s.auto?[j,mirror(j)]:[j]) color?s.marked.add(k):s.marked.delete(k)
+  s.checked=0
+  return color
+ }
+}
+let gesture=null
+function pointOnStage(e){
+ const svg=document.querySelector('.stage svg')
+ return new DOMPoint(e.clientX,e.clientY).matrixTransform(svg.getScreenCTM().inverse())
+}
+function slide(type,x,y,g){
+ const a=Math.round(Math.atan2(191-y,x-360)/R)
+ if(type==='minute')state.m=y>=191?1:0
+ if(type==='rule')state.start=limit(g.start-Math.round((x-g.x)/41),0,3)
+ if(type==='rad')state.angle=(360+a)%360
+ if(type==='pro')state.angle=limit(Math.round(Math.atan2(Math.max(0,316-y),state.reverse?360-x:x-360)/R),0,180)
+ if(type==='rect'){state.w=limit(Math.round((x-120)/40),1,12);state.h=limit(Math.round((y-55)/40),1,7)}
+}
+document.addEventListener('pointerdown',e=>{
+ const el=e.target.closest('[data-cell],[data-drag]')
+ if(!el||!active||e.button!==0||!e.isPrimary)return
+ e.preventDefault()
+ let {x,y}=pointOnStage(e),{drag,cell,id}=el.dataset
+ gesture={drag,cell,id:+id,x,y,start:state.start,pid:e.pointerId}
+ document.querySelector('.stage').setPointerCapture(e.pointerId)
+ if(cell){gesture.paint=touchCell(cell,+id);draw()}
+})
+document.addEventListener('pointermove',e=>{
+ let g=gesture
+ if(!g||!active||e.pointerId!==g.pid)return
+ if(!g.drag&&!['percent','mirror'].includes(g.cell))return
+ let {x,y}=pointOnStage(e)
+ if(g.drag)slide(g.drag,x,y,g)
+ else{
+   const isSym=g.cell==='mirror',u=isSym?40:34,c=isSym?12:10
+   const i=Math.floor((x-(isSym?120:190))/u),j=Math.floor((y-(isSym?39:23))/u)
+   if(i<0||i>=c||j<0||j>=(isSym?8:10)||g.id===j*c+i)return
+   g.id=j*c+i;touchCell(g.cell,g.id,g.paint)
+ }
+ draw()
+})
+for(const end of ['pointerup','pointercancel','lostpointercapture'])document.addEventListener(end,e=>{if(e.pointerId===gesture?.pid)gesture=null})
+
+
+const $=q=>document.querySelector(q), main=$('#main'), head=$('#head'), dialog=$('#guide')
+const icons={
+ book:'<path d="M12 6 Q7 2 2 5 V20 Q7 17 12 21 Q17 17 22 20 V5 Q17 2 12 6 V21"/>',
+ grid:'<rect x="3" y="3" width="7" height="7" rx="2"/><rect x="14" y="3" width="7" height="7" rx="2"/><rect x="14" y="14" width="7" height="7" rx="2"/><rect x="3" y="14" width="7" height="7" rx="2"/>',
+ star:'<path d="m12 2 3.08 6.37 6.97 1.02-5.04 4.93 1.2 6.95-6.21-3.3-6.22 3.3 1.2-6.95-5.03-4.93 6.97-1.02z"/>',
+ chevron:'<path d="m6 9 6 6 6-6"/>',close:'<path d="M6 6l12 12M6 18 18 6"/>',
+ reset:'<path d="M3 4v6h6M3 10a9 9 0 1 1 2 8"/>',
+ expand:'<path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/>',
+ shrink:'<path d="M8 3v5H3m13-5v5h5M3 16h5v5m13-5h-5v5"/>',
+ eye:'<path d="M2 12 Q12 -4 22 12 Q12 28 2 12Z"/><circle cx="12" cy="12" r="3"/>',
+ hide:'<path d="M2 12 Q12 -4 22 12 Q12 28 2 12Z M3 3l18 18"/><circle cx="12" cy="12" r="3"/>',
+ bulb:'<path d="M9 18C9 14 5 14 5 9a7 7 0 1 1 14 0c0 5-4 5-4 9z M10 21h4"/>'
+}
+const ic=(k,n=20)=>`<svg width="${n}" height="${n}" aria-hidden="true" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round" stroke-linejoin="round">${icons[k]}</svg>`
+const grade=t=>`<span class="badge">${t.g}학년 ${t.s}학기</span>`
+let state=initial(active.i),conceal=false,focusMode=false,waitToast
+function message(msg){let t=$('#toast');clearTimeout(waitToast);t.textContent=msg;t.className='show';waitToast=setTimeout(()=>t.className='',1900)}
+function header(){
+ $('#gradients').innerHTML=defs
+ icons.link='<path d="M10 13a5 5 0 0 0 7 .3l3.3-3.3a5 5 0 0 0-7-7L11.5 5M14 11a5 5 0 0 0-7-.3L3.7 14a5 5 0 0 0 7 7l1.8-2"/>'
+ head.innerHTML='<div class="brand">'+logo+'수학 도구함</div><button class="sharing" aria-label="링크 복사" title="링크 복사" data-action="share">'+ic('link',18)+'<span>링크 복사</span></button><button class="guideBtn" data-action="guide">'+ic('book',18)+'수업 가이드</button>'
+}
+async function copyLink(){
+ try{await navigator.clipboard.writeText(location.origin+location.pathname);message('교구 링크를 복사했어요')}
+ catch{window.prompt('교구 주소를 복사해 주세요.',location.href)}
+}
+function guide(){
+ const rows=[['실물로 해 보기',active.real],['화면에서 탐구하기',active.task+' '+active.hint],['생각 나누기',active.ask],['두 방법 비교하기',active.compare]]
+ dialog.innerHTML='<div class="row"><h2 id="guideTitle">'+active.name+' 수업 가이드</h2><button class="close" aria-label="닫기" data-action="close">'+ic('close')+'</button></div>'+rows.map(([a,b])=>'<h3>'+a+'</h3><p>'+b+'</p>').join('')+'<button class="primary full" data-sheet>탐구 기록지 인쇄</button>'
+ dialog.showModal()
+}
+function toolView(){
+ let t=active
+ header()
+ main.innerHTML=`<div class="toolHead"><div><div class="gradeLine">${grade(t)}${t.num}단원 · ${t.unit}</div><h1>${t.name}</h1></div>
+ <div class="toolActions"><button data-action="reset" aria-label="처음으로" title="처음으로">${ic('reset',18)}<span>처음으로</span></button>
+ <button data-action="focus" aria-label="크게 보기" title="크게 보기"></button></div></div>
+ <div class="lab"><section class="board" style="--scene:${t.bg}"><p class="hint">${t.hint}</p><div class="stage"></div><div class="result" aria-live="polite"></div></section>
+ <div class="side"><aside aria-label="교구 조작"><div id="controls"></div><div class="divider"></div><button class="full toggle" data-action="hide"></button></aside>
+ <div class="taskBox"><strong>${ic('bulb')}생각해 볼까요?</strong><p>${t.task}</p><button class="flat" data-action="guide">수업 가이드 보기</button></div></div></div>`
+ updateFocus();draw()
+}
+function updateFocus(){
+ document.body.classList.toggle('focus',focusMode)
+ const el=$('[data-action="focus"]')
+ if(!el)return
+ const name=focusMode?'크게 보기 종료':'크게 보기'
+ el.setAttribute('aria-label',name);el.title=name;el.innerHTML=ic(focusMode?'shrink':'expand',18)+'<span>'+name+'</span>'
+}
+function draw(){
+ const old=document.activeElement, ref=old?.dataset?.control
+ const view=views[active.i](state)
+ moving=false
+ $('.stage').innerHTML='<svg viewBox="0 0 720 390" aria-label="'+active.name+' 조작 화면" stroke-linecap="round" stroke-linejoin="round">'+view.scene+'</svg>'
+ $('#controls').innerHTML=view.controls
+ $('.result').innerHTML=conceal?'<button data-action="hide">'+ic('eye')+'결과 확인하기</button>':'<div class="answer">'+view.answer+'</div>'
+ $('.toggle').innerHTML=ic(conceal?'eye':'hide')+(conceal?'결과 보기':'결과 가리기')
+ if(ref)document.querySelector('[data-control="'+ref+'"]')?.focus({preventScroll:true})
+}
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&focusMode&&!dialog.open){focusMode=false;updateFocus()}})
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button')
+ if(!b){if(e.target===dialog){const r=dialog.getBoundingClientRect();if(e.clientX<r.left||e.clientX>r.right||e.clientY<r.top||e.clientY>r.bottom)dialog.close()}return}
+ const d=b.dataset
+ if(d.action==='share')copyLink()
+ else if(d.action==='guide')guide()
+ else if(d.action==='close')dialog.close()
+ else if(d.action==='focus'){focusMode=!focusMode;updateFocus();window.scrollTo(0,0)}
+ else if(d.action==='reset'){state=initial(active.i);conceal=false;draw();message('처음 모습으로 돌아왔어요')}
+ else if(d.action==='hide'){conceal=!conceal;draw()}
+ else if(d.control){change(d.field,+d.value);draw()}
+})
+function worksheet(){
+ const t=active
+ if(!t)return
+ const sheet=document.getElementById('worksheet')
+ sheet.innerHTML='<div class="sheetTop"><strong>'+t.g+'학년 '+t.s+'학기　'+t.num+'단원 · '+t.unit+'</strong><span>이름　　　　　　　　　　</span></div><h1>'+t.name+' 탐구 기록</h1><p>'+t.task+'</p><h2>1. 먼저 예상하기</h2><p>어떤 결과가 나올까요? 그렇게 생각한 까닭을 써 보세요.</p><div class="blank"></div><h2>2. 실물 교구로 해 보기</h2><p>'+t.real+'</p><div class="blank tall"></div><h2>3. 화면에서 바꿔 보기</h2><p>'+t.hint+' '+t.ask+'</p><div class="blank tall"></div><h2>4. 두 방법 비교하기</h2><p>'+t.compare+'</p><div class="writeRow">실물로 해 보니</div><div class="writeRow">화면에서 해 보니</div>'
+ dialog.close()
+ document.body.classList.add('printSheet')
+ window.addEventListener('afterprint',()=>document.body.classList.remove('printSheet'),{once:true})
+ window.print()
+}
+document.addEventListener('click',e=>{if(e.target.closest('[data-sheet]'))worksheet()})
+
+toolView()</script><section id="worksheet"></section></body></html>
